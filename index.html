@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+    <style>
+        /* CSS: डिजाइन के लिए */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+
+        body {
+            background-color: #000; /* पूरी स्क्रीन काली */
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* बटन को नीचे रखने के लिए */
+            height: 100vh;
+            padding-bottom: 20px;
+        }
+
+        .calc-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        /* डिस्प्ले स्क्रीन */
+        .display {
+            text-align: right;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        #result {
+            font-size: 60px;
+            color: white;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: right;
+            outline: none;
+        }
+
+        /* बटन्स का ग्रिड */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            height: 70px;
+            border-radius: 50%; /* गोल बटन */
+            border: none;
+            background-color: #1c1c1e; /* हल्का काला */
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:active { background-color: #3a3a3c; }
+
+        /* खास रंग के बटन */
+        .text-blue { color: #3391ff; } /* C, ÷, ×, DEL के लिए */
+        .operator-plus-minus { color: #3391ff; font-size: 30px; }
+        
+        /* '=' बटन बिल्कुल फोटो जैसा */
+        .equal {
+            background-color: #2b76f7;
+            border-radius: 20px;
+            grid-row: span 2; /* दो रो की जगह घेरेगा */
+            height: 155px;
+        }
+
+        .backspace img { width: 25px; filter: invert(1); }
+    </style>
+</head>
+<body>
+
+    <div class="calc-container">
+        <div class="display">
+            <input type="text" id="result" placeholder="0" disabled>
+        </div>
+
+        <div class="buttons">
+            <button class="text-blue" onclick="clearScreen()">C</button>
+            <button class="text-blue" onclick="append('÷')">÷</button>
+            <button class="text-blue" onclick="append('×')">×</button>
+            <button class="text-blue" onclick="backspace()">⌫</button>
+
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="operator-plus-minus" onclick="append('-')">−</button>
+
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="operator-plus-minus" onclick="append('+')">+</button>
+
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+            <button onclick="append('%')">%</button>
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript: लॉजिक के लिए
+        let resultField = document.getElementById('result');
+
+        function append(value) {
+            if (resultField.value === '0') resultField.value = '';
+            resultField.value += value;
+        }
+
+        function clearScreen() {
+            resultField.value = '';
+        }
+
+        function backspace() {
+            resultField.value = resultField.value.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                let input = resultField.value;
+                // सिम्बल बदलें ताकि JS समझ सके
+                input = input.replace(/÷/g, '/').replace(/×/g, '*');
+                resultField.value = eval(input);
+            } catch (e) {
+                resultField.value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>
